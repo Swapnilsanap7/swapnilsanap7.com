@@ -52,10 +52,13 @@ next-env.d.ts
 
 # ignored files
 /.agent/
+/.github/
 /.claude/
 /.agents/
 /ANALYTICS_TRACKING.md
 /SEO_GTM_GA4_PROGRESS.md
+/seo-plan/
+/public/brand/
 /TESTING_GUIDE.md
 firebase-debug.log
 swapnilsanap7-e2397-f465a4b41b43.json

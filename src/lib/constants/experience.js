@@ -12,18 +12,18 @@ export const EXPERIENCE_DATA = [
     logoSrc: '/logo/DXC/DXC-Veritcal-Tagline-Full-Color-Dark.png',
     themeColor: 'indigo',
     tags: [
-      'Python Development',
-      'AI & Machine Learning',
-      'Software Engineering'
+      'Python & FastAPI',
+      'AWS',
+      'AI & Claude API'
     ],
     sections: [
       {
         title: 'Key Focus Areas',
         type: 'list',
         items: [
-          'Designing and implementing scalable Python-based microservices and AI pipelines.',
-          'Developing and deploying Machine Learning algorithms and LLM (Large Language Model) integrations.',
-          'Optimizing data processing workflows, pipeline efficiency, and model inference performance.'
+          'Building Python backend services and FastAPI REST APIs on AWS.',
+          'Integrating the Claude API and AI engineering workflows using Claude Code, Kiro, and GitHub Copilot.',
+          'Developing JavaScript/Python services and Terminal CLI tooling backed by Docker and CI/CD.'
         ]
       },
       {
@@ -31,11 +31,13 @@ export const EXPERIENCE_DATA = [
         type: 'grid',
         items: [
           'Python',
-          'PyTorch / TensorFlow',
-          'FastAPI / Flask',
-          'OpenAI / Hugging Face',
-          'Docker',
-          'Git & CI/CD'
+          'FastAPI / REST APIs',
+          'AWS',
+          'Claude API',
+          'JavaScript',
+          'Claude Code / Kiro / Copilot',
+          'Terminal CLI',
+          'Docker & CI/CD'
         ]
       }
     ]
@@ -117,7 +119,7 @@ export const EXPERIENCE_DATA = [
             description: 'React dashboard with real-time feeds and efficient rendering'
           },
           {
-            name: 'SplitExpense - Expense Sharing App',
+            name: 'SplitExpense (v1) - Expense Sharing App',
             description: 'Full-stack web & mobile app with React/React Native, Redux, PostgreSQL'
           },
           {

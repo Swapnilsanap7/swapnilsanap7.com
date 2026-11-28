@@ -1,0 +1,20 @@
+# Swapnil Sanap
+
+> Full-stack and AI software engineer (Next.js, React, Node.js, Python, FastAPI, AWS, Claude API) based in Pune, India. University of Illinois Springfield alumnus, working at DXC Technology. Open to full-time roles and freelance projects.
+
+## Pages
+- [Home / Portfolio](https://swapnilsanap7.com): about, experience, skills, projects, contact
+- [About](https://swapnilsanap7.com/about): bio, experience timeline, education, and selected projects
+- [Projects](https://swapnilsanap7.com/projects): index of all project case studies
+- [Resume](https://swapnilsanap7.com/resume): full HTML resume and PDF download
+- [Safe Spend](https://swapnilsanap7.com/projects/safe-spend): AI personal-finance dashboard (Next.js, Firebase, Gemini)
+- [SplitExpense](https://swapnilsanap7.com/projects/splitxpense): bill-splitting web app (Next.js, Firebase)
+- [Ecommerce Showcase](https://swapnilsanap7.com/projects/ecommerce-showcase): responsive ecommerce UI (HTML, CSS, JS)
+- [Portfolio Website](https://swapnilsanap7.com/projects/portfolio-website): this site (Next.js, Tailwind, GSAP)
+- [Progate to Modern Web](https://swapnilsanap7.com/projects/progate-to-modern-web): rebuild of an early college project
+
+## Profiles
+- [GitHub](https://github.com/Swapnilsanap7)
+- [LinkedIn](https://www.linkedin.com/in/swapnilsanap7/)
+- Contact: hello@swapnilsanap7.com
+

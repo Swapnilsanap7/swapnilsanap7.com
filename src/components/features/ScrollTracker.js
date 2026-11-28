@@ -11,7 +11,7 @@ export default function ScrollTracker() {
   const trackedSections = useRef(new Set());
 
   useEffect(() => {
-    const sections = ['about', 'skills', 'experience', 'project', 'contact'];
+    const sections = ['about', 'skills', 'experience', 'project'];
 
     const triggers = sections.map((id) => {
       const element = document.getElementById(id);

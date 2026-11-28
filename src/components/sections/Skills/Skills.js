@@ -10,30 +10,30 @@ gsap.registerPlugin(ScrollTrigger);
 
 // Top 5 skills data
 const topSkills = [
+  { name: 'Next.js', level: 95, icon: '/icons/next.js.svg', projectLink: '#project' },
   { name: 'React.js', level: 95, icon: '/icons/react.svg', projectLink: '#project' },
-  { name: 'Next.js', level: 90, icon: '/icons/next.js.svg', projectLink: '#project' },
-  { name: 'JavaScript (ES6+)', level: 93, icon: '/icons/js.svg', projectLink: '#project' },
-  { name: 'React Native', level: 85, icon: '/icons/react.svg', projectLink: '#project' },
-  { name: 'Node.js', level: 88, icon: '/icons/node.svg', projectLink: '#project' }
+  { name: 'TypeScript', level: 90, icon: '/icons/ts.svg', projectLink: '#project' },
+  { name: 'Node.js', level: 88, icon: '/icons/node.svg', projectLink: '#project' },
+  { name: 'Gemini AI', level: 88, icon: '/icons/google-gemini.svg', projectLink: '#project' }
 ];
 
 // Additional skills grouped by category
 const additionalSkills = [
   {
-    category: 'Frontend Basics',
-    skills: ['HTML', 'CSS', 'Tailwind', 'Responsive UI', 'Accessibility']
+    category: 'Frontend',
+    skills: ['HTML', 'CSS', 'Tailwind CSS', 'Responsive UI', 'Accessibility']
   },
   {
-    category: 'Backend & Databases',
-    skills: ['REST APIs', 'Express.js', 'PostgreSQL', 'MySQL']
+    category: 'Backend & APIs',
+    skills: ['Python', 'FastAPI', 'REST APIs', 'Express.js', 'PostgreSQL', 'MySQL', 'Firebase']
   },
   {
-    category: 'Tools & Testing',
-    skills: ['Git', 'GitHub', 'CI/CD', 'Selenium', 'Jest']
+    category: 'AI & Dev Tooling',
+    skills: ['Claude API', 'Gemini API', 'Claude Code', 'Kiro', 'GitHub Copilot', 'LLMs & Prompting']
   },
   {
-    category: 'AI/ML Basics',
-    skills: ['Python', 'TensorFlow', 'OpenCV', 'Analytics', 'SEO']
+    category: 'Cloud & CLI',
+    skills: ['AWS', 'Terminal CLI', 'Docker', 'Git & GitHub', 'CI/CD', 'Jest & Selenium']
   }
 ];
 
@@ -110,11 +110,11 @@ export default function Skills() {
           ref={titleRef}
           className="text-center"
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-[var(--dark)] dark:text-white mb-4">
+          <h2 className="text-4xl md:text-5xl font-bold text-(--dark) dark:text-white mb-4">
             Skills & Expertise
           </h2>
-          <p className="text-[var(--dark)] dark:text-[var(--light)] text-lg max-w-2xl mx-auto">
-            Technologies and tools I work with to bring ideas to life
+          <p className="text-(--dark) dark:text-(--light) text-lg max-w-2xl mx-auto">
+            Core stack across full-stack web apps, backend services, and applied AI
           </p>
         </div>
 
@@ -145,7 +145,7 @@ export default function Skills() {
                   }`}
                 />
               </div>
-              <h3 className="text-[var(--dark)] dark:text-white font-medium text-lg tracking-wide opacity-80 group-hover:opacity-100 transition-opacity">
+              <h3 className="text-(--dark) dark:text-white font-medium text-lg tracking-wide opacity-80 group-hover:opacity-100 transition-opacity">
                 {skill.name}
               </h3>
             </button>
@@ -158,7 +158,7 @@ export default function Skills() {
           className="space-y-8 pt-8"
         >
           <div className="text-center">
-            <h3 className="text-2xl font-semibold text-[var(--dark)] dark:text-white mb-2">Additional Skills</h3>
+            <h3 className="text-2xl font-semibold text-(--dark) dark:text-white mb-2">Additional Skills</h3>
             <p className="text-gray-600 dark:text-gray-500">Other technologies and tools in my toolkit</p>
           </div>
 

@@ -33,7 +33,7 @@ export default function NotFoundContent() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[var(--light)] dark:bg-[var(--dark)] text-[var(--dark)] dark:text-green-400 font-mono flex flex-col items-center justify-center px-4 py-10 text-center">
+    <div className="min-h-screen bg-(--light) dark:bg-(--dark) text-(--dark) dark:text-green-400 font-mono flex flex-col items-center justify-center px-4 py-10 text-center">
       <div ref={bugRef}>
         <Image
           src="/assets/images/error.gif"
@@ -46,11 +46,11 @@ export default function NotFoundContent() {
       </div>
 
       <div ref={textRef}>
-        <h1 className="text-3xl sm:text-4xl font-bold mb-2 text-[var(--dark)] dark:text-green-400">
+        <h1 className="text-3xl sm:text-4xl font-bold mb-2 text-(--dark) dark:text-green-400">
           🐛 404 - Page Not Found
         </h1>
 
-        <p className="text-lg text-[var(--dark)]/70 dark:text-emerald-300 mb-6">
+        <p className="text-lg text-(--dark)/70 dark:text-emerald-300 mb-6">
           That&apos;s a bug... or maybe a feature?
         </p>
 

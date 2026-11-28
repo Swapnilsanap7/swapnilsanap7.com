@@ -69,7 +69,7 @@ export function generatePersonSchema() {
       "https://www.linkedin.com/in/swapnilsanap7/",
       "https://x.com/swapnilsanap7"
     ],
-    "jobTitle": "Full Stack Developer",
+    "jobTitle": "Full Stack & AI Software Engineer",
     "worksFor": {
       "@type": "Organization",
       "name": "DXC Technology",
@@ -92,9 +92,16 @@ export function generatePersonSchema() {
       "React",
       "Next.js",
       "Node.js",
+      "Python",
+      "AWS",
+      "Claude API",
+      "REST APIs",
+      "Applied AI",
+      "LLMs",
+      "FastAPI",
+      "Docker",
       "PostgreSQL",
       "MongoDB",
-      "Python",
       "Full Stack Development",
       "Software Engineering",
       "Web Development",
@@ -169,5 +176,62 @@ export function generateProjectBreadcrumbSchema(project) {
         "item": projectUrl
       }
     ]
+  };
+}
+
+
+/**
+ * Generate a breadcrumb trail from [{ name, path }] (path relative to the site root).
+ * The first item should usually be Home ('/').
+ */
+export function generateBreadcrumbSchema(items) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": items.map((item, index) => ({
+      "@type": "ListItem",
+      "position": index + 1,
+      "name": item.name,
+      "item": item.path === '/' ? SITE_URL : `${SITE_URL}${item.path}`
+    }))
+  };
+}
+
+/**
+ * Generate ProfilePage schema whose main entity is the site owner.
+ */
+export function generateProfilePageSchema({ path, name, description }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "@id": `${SITE_URL}${path}#profilepage`,
+    "url": `${SITE_URL}${path}`,
+    "name": name,
+    "description": description,
+    "mainEntity": { "@id": `${SITE_URL}/#person` },
+    "isPartOf": { "@id": `${SITE_URL}/#website` }
+  };
+}
+
+/**
+ * Generate CollectionPage + ItemList schema for the projects hub.
+ */
+export function generateProjectsCollectionSchema(projects) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": `${SITE_URL}/projects#collection`,
+    "url": `${SITE_URL}/projects`,
+    "name": "Projects by Swapnil Sanap",
+    "isPartOf": { "@id": `${SITE_URL}/#website` },
+    "mainEntity": {
+      "@type": "ItemList",
+      "itemListElement": projects.map((project, index) => ({
+        "@type": "ListItem",
+        "position": index + 1,
+        "url": `${SITE_URL}/projects/${project.slug}`,
+        "name": project.title
+      }))
+    }
   };
 }

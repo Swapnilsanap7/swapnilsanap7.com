@@ -17,6 +17,13 @@ const nextConfig = {
           { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=(), usb=()' },
         ],
       },
+      {
+        // Static public assets: cache for 30 days, revalidate in background for a week
+        source: '/:dir(models|icons|project|assets|logo)/:file*',
+        headers: [
+          { key: 'Cache-Control', value: 'public, max-age=2592000, stale-while-revalidate=604800' },
+        ],
+      },
     ];
   },
 };

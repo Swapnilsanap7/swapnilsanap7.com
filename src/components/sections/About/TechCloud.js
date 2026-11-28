@@ -11,7 +11,7 @@ const techIcons = [
   { src: '/icons/react.svg', name: 'React' },
   { src: '/icons/node.svg', name: 'Node.js' },
   { src: '/icons/tailwind.svg', name: 'Tailwind CSS' },
-  { src: '/icons/drupal.svg', name: 'Drupal' },
+  { src: '/icons/google-gemini.svg', name: 'Gemini AI' },
   { src: '/icons/js.svg', name: 'JavaScript' },
   { src: '/icons/ts.svg', name: 'TypeScript' },
   { src: '/icons/next.js.svg', name: 'Next.js' },
@@ -97,7 +97,7 @@ export default function TechCloud() {
                       alt={cloneIdx === 0 ? `${tech.name} logo` : ''}
                       width={48}
                       height={48}
-                      className="object-contain"
+                      className="w-12 h-12 object-contain"
                     />
                   </div>
                 ))}

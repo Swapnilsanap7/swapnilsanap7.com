@@ -65,6 +65,11 @@ export default function Footer() {
           {/* Center Text */}
           <div className="w-full text-sm text-center md:text-base order-2 md:order-1">
             © {new Date().getFullYear()} Swapnil Sanap. All rights reserved. Built with Next.js & TailwindCSS.
+            <nav aria-label="Footer" className="mt-2 flex justify-center gap-4 text-sm">
+              <Link href="/about" className="hover:underline">About</Link>
+              <Link href="/projects" className="hover:underline">Projects</Link>
+              <Link href="/resume" className="hover:underline">Resume</Link>
+            </nav>
           </div>
 
           {/* Right: Socials */}

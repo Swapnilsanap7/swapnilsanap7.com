@@ -53,7 +53,7 @@ const renderSectionContent = (section, styles) => {
   switch (section.type) {
     case 'list':
       return (
-        <ul className="space-y-1 text-sm text-[var(--dark)] dark:text-[var(--light)]">
+        <ul className="space-y-1 text-sm text-(--dark) dark:text-(--light)">
           {section.items.map((bullet, k) => (
             <li key={k} className="p-2 rounded transition-all duration-200 hover:bg-black/5 dark:hover:bg-white/5 hover:translate-x-1">
               • {bullet}
@@ -77,7 +77,7 @@ const renderSectionContent = (section, styles) => {
           {section.items.map((card, k) => (
             <div key={k} className={`${styles.detailBg} p-3 rounded-lg transition-all duration-200 hover:translate-x-2`}>
               <p className={`font-medium ${styles.detailText}`}>{card.name}</p>
-              <p className="text-sm text-[var(--dark)] dark:text-[var(--light)]">{card.description}</p>
+              <p className="text-sm text-(--dark) dark:text-(--light)">{card.description}</p>
             </div>
           ))}
         </div>
@@ -88,7 +88,7 @@ const renderSectionContent = (section, styles) => {
           {section.items.map((impact, k) => (
             <div key={k} className="bg-green-50 dark:bg-green-900/20 p-2 rounded transition-all duration-200 hover:bg-green-100 dark:hover:bg-green-900/30 hover:scale-105">
               <span className="text-green-700 dark:text-green-300 font-medium">{impact.highlight}</span>
-              <span className="text-sm text-[var(--dark)] dark:text-[var(--light)]">{impact.text}</span>
+              <span className="text-sm text-(--dark) dark:text-(--light)">{impact.text}</span>
             </div>
           ))}
         </div>
@@ -96,7 +96,7 @@ const renderSectionContent = (section, styles) => {
     case 'text_box':
     case 'text_box_alt':
       return (
-        <div className={`text-sm text-[var(--dark)] dark:text-[var(--light)] p-3 ${styles.detailBg} rounded-lg transition-all duration-200 hover:scale-[1.01]`}>
+        <div className={`text-sm text-(--dark) dark:text-(--light) p-3 ${styles.detailBg} rounded-lg transition-all duration-200 hover:scale-[1.01]`}>
           {section.text}
         </div>
       );
@@ -150,7 +150,7 @@ function ExperienceCard({ item, isExpanded, onToggle }) {
           )}
         </div>
         <div className="flex-1">
-          <h3 className="text-xl font-bold text-[var(--dark)] dark:text-white">
+          <h3 className="text-xl font-bold text-(--dark) dark:text-white">
             {item.title}
           </h3>
           <p className={`${styles.text} font-medium`}>{item.duration}</p>
@@ -162,7 +162,7 @@ function ExperienceCard({ item, isExpanded, onToggle }) {
         </div>
         </div>
 
-        <p className="text-[var(--dark)] dark:text-[var(--light)] mb-3">
+        <p className="text-(--dark) dark:text-(--light) mb-3">
           {item.company}
         </p>
 
@@ -188,7 +188,7 @@ function ExperienceCard({ item, isExpanded, onToggle }) {
           <div className="space-y-4">
             {item.sections.map((section, idx) => (
               <div key={idx} className="expand-child">
-                <h4 className="font-semibold text-[var(--dark)] dark:text-white mb-2">
+                <h4 className="font-semibold text-(--dark) dark:text-white mb-2">
                   {section.title}
                 </h4>
                 {renderSectionContent(section, styles)}
@@ -338,10 +338,10 @@ export default function Experience() {
     >
       {/* Section Title */}
       <div className="relative z-10 text-center mb-16">
-        <h2 className="text-4xl md:text-5xl font-bold text-[var(--dark)] dark:text-white drop-shadow-sm">
+        <h2 className="text-4xl md:text-5xl font-bold text-(--dark) dark:text-white drop-shadow-sm">
           Experience & Education
         </h2>
-        <p className="text-[var(--dark)] dark:text-[var(--light)] text-lg mt-4">
+        <p className="text-(--dark) dark:text-(--light) text-lg mt-4">
           My journey through academics and professional development
         </p>
       </div>

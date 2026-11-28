@@ -7,7 +7,6 @@ import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import {
-  trackGithubClick,
   trackLiveDemoClick,
   trackProjectCodeClick,
   trackProjectView,
@@ -254,7 +253,7 @@ export default function ProjectDetail({ project }) {
       >
         <Link
           href="/#project"
-          className="inline-flex items-center gap-2 bg-[var(--light)]/95 dark:bg-black/80 backdrop-blur-md hover:bg-[var(--light)] dark:hover:bg-black/90 px-4 py-2.5 rounded-full border border-[var(--dark)]/10 dark:border-white/20 text-[var(--dark)]/70 dark:text-white/80 hover:text-[var(--dark)] dark:hover:text-white text-sm font-medium transition-all duration-300 group shadow-lg hover:shadow-xl"
+          className="inline-flex items-center gap-2 bg-(--light)/95 dark:bg-black/80 backdrop-blur-md hover:bg-(--light) dark:hover:bg-black/90 px-4 py-2.5 rounded-full border border-(--dark)/10 dark:border-white/20 text-(--dark)/70 dark:text-white/80 hover:text-(--dark) dark:hover:text-white text-sm font-medium transition-all duration-300 group shadow-lg hover:shadow-xl"
         >
           <svg className="w-4 h-4 transform group-hover:-translate-x-1 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -275,7 +274,7 @@ export default function ProjectDetail({ project }) {
               {/* 1. Main Title */}
               <h1 
                 ref={titleRef}
-                className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold leading-tight text-[var(--dark)] dark:text-white"
+                className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold leading-tight text-(--dark) dark:text-white"
               >
                 {project.title}
               </h1>
@@ -286,11 +285,11 @@ export default function ProjectDetail({ project }) {
                 className="space-y-4"
               >
                 {/* Subtitle / Primary tagline */}
-                <p className="text-xl md:text-2xl text-[var(--dark)]/80 dark:text-white/80 leading-relaxed font-medium">
+                <p className="text-xl md:text-2xl text-(--dark)/80 dark:text-white/80 leading-relaxed font-medium">
                   {project.hero?.tagline || project.description}
                 </p>
                 {/* Supporting description */}
-                <p className="text-lg text-[var(--dark)]/60 dark:text-white/60 leading-relaxed max-w-lg">
+                <p className="text-lg text-(--dark)/60 dark:text-white/60 leading-relaxed max-w-lg">
                   {project.fullDescription ? `${project.fullDescription.split('.')[0]}.` : project.description}
                 </p>
               </div>
@@ -320,10 +319,9 @@ export default function ProjectDetail({ project }) {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => {
-                      trackGithubClick('project');
                       trackProjectCodeClick(project.title, 'detail_hero');
                     }}
-                    className="bg-transparent border-2 border-[var(--dark)]/20 dark:border-white/20 hover:bg-[var(--dark)]/10 dark:hover:bg-white/10 text-[var(--dark)] dark:text-white px-6 py-3 sm:px-8 sm:py-4 rounded-2xl font-bold transition-all duration-300 transform hover:scale-105 hover:shadow-lg backdrop-blur-sm"
+                    className="bg-transparent border-2 border-(--dark)/20 dark:border-white/20 hover:bg-(--dark)/10 dark:hover:bg-white/10 text-(--dark) dark:text-white px-6 py-3 sm:px-8 sm:py-4 rounded-2xl font-bold transition-all duration-300 transform hover:scale-105 hover:shadow-lg backdrop-blur-sm"
                   >
                     GitHub Repo
                   </Link>
@@ -430,8 +428,8 @@ export default function ProjectDetail({ project }) {
       <section className="py-20 px-6 md:px-16">
         <div className="max-w-4xl mx-auto">
           <div className="scroll-reveal text-center">
-            <h2 className="text-3xl md:text-4xl font-bold mb-8 text-[var(--dark)] dark:text-white">Project Overview</h2>
-            <p className="text-lg md:text-xl text-[var(--dark)]/80 dark:text-white/80 leading-relaxed">
+            <h2 className="text-3xl md:text-4xl font-bold mb-8 text-(--dark) dark:text-white">Project Overview</h2>
+            <p className="text-lg md:text-xl text-(--dark)/80 dark:text-white/80 leading-relaxed">
               {project.fullDescription}
             </p>
           </div>
@@ -442,7 +440,7 @@ export default function ProjectDetail({ project }) {
       {project.features && (
         <section className="py-20 px-6 md:px-16">
           <div className="max-w-6xl mx-auto">
-            <h2 className="scroll-reveal text-3xl md:text-4xl font-bold text-center mb-16 text-[var(--dark)] dark:text-white">
+            <h2 className="scroll-reveal text-3xl md:text-4xl font-bold text-center mb-16 text-(--dark) dark:text-white">
               Key Features
             </h2>
 
@@ -450,11 +448,11 @@ export default function ProjectDetail({ project }) {
               {project.features.map((feature) => (
                 <div
                   key={feature.title}
-                  className="feature-card bg-[var(--dark)]/5 dark:bg-white/5 backdrop-blur-sm p-6 rounded-xl border border-[var(--dark)]/10 dark:border-white/10 hover:bg-[var(--dark)]/10 dark:hover:bg-white/10 hover:border-[var(--dark)]/20 dark:hover:border-white/20 transition-all duration-300"
+                  className="feature-card bg-(--dark)/5 dark:bg-white/5 backdrop-blur-sm p-6 rounded-xl border border-(--dark)/10 dark:border-white/10 hover:bg-(--dark)/10 dark:hover:bg-white/10 hover:border-(--dark)/20 dark:hover:border-white/20 transition-all duration-300"
                 >
                   <div className="text-3xl mb-4">{feature.icon}</div>
-                  <h3 className="text-lg font-semibold mb-2 text-[var(--dark)] dark:text-white">{feature.title}</h3>
-                  <p className="text-sm text-[var(--dark)]/70 dark:text-white/70">{feature.description}</p>
+                  <h3 className="text-lg font-semibold mb-2 text-(--dark) dark:text-white">{feature.title}</h3>
+                  <p className="text-sm text-(--dark)/70 dark:text-white/70">{feature.description}</p>
                 </div>
               ))}
             </div>
@@ -465,7 +463,7 @@ export default function ProjectDetail({ project }) {
       {/* Tech Stack */}
       <section className="py-20 px-6 md:px-16">
         <div className="max-w-6xl mx-auto text-center">
-          <h2 className="scroll-reveal text-3xl md:text-4xl font-bold mb-16 text-[var(--dark)] dark:text-white">
+          <h2 className="scroll-reveal text-3xl md:text-4xl font-bold mb-16 text-(--dark) dark:text-white">
             Tech Stack
           </h2>
 
@@ -473,7 +471,7 @@ export default function ProjectDetail({ project }) {
             {(project.techStackDetailed || project.techStack.map(tech => ({ name: tech }))).map((tech) => (
               <div
                 key={tech.name}
-                className="tech-item flex items-center gap-3 bg-[var(--dark)]/10 dark:bg-white/10 backdrop-blur-sm px-6 py-3 rounded-full border border-[var(--dark)]/20 dark:border-white/20 hover:bg-[var(--dark)]/20 dark:hover:bg-white/20 transition-all duration-300"
+                className="tech-item flex items-center gap-3 bg-(--dark)/10 dark:bg-white/10 backdrop-blur-sm px-6 py-3 rounded-full border border-(--dark)/20 dark:border-white/20 hover:bg-(--dark)/20 dark:hover:bg-white/20 transition-all duration-300"
               >
                 {tech.icon && !tech.iconDark && (
                   <Image
@@ -502,7 +500,7 @@ export default function ProjectDetail({ project }) {
                     />
                   </>
                 )}
-                <span className="font-medium text-[var(--dark)] dark:text-white">{tech.name}</span>
+                <span className="font-medium text-(--dark) dark:text-white">{tech.name}</span>
               </div>
             ))}
           </div>
@@ -513,7 +511,7 @@ export default function ProjectDetail({ project }) {
       {project.gallery && project.gallery.length > 0 && (
         <section className="py-20 px-6 md:px-16">
           <div className="max-w-6xl mx-auto">
-            <h2 className="scroll-reveal text-3xl md:text-4xl font-bold mb-16 text-center text-[var(--dark)] dark:text-white">
+            <h2 className="scroll-reveal text-3xl md:text-4xl font-bold mb-16 text-center text-(--dark) dark:text-white">
               Image gallery
             </h2>
 
@@ -522,7 +520,7 @@ export default function ProjectDetail({ project }) {
                 <button
                   type="button"
                   key={index}
-                  className="gallery-item relative aspect-video w-full rounded-xl overflow-hidden shadow-xl cursor-pointer hover:shadow-2xl transition-shadow duration-300 border border-[var(--dark)]/10 dark:border-white/10 focus-visible:ring-2 focus-visible:ring-blue-500"
+                  className="gallery-item relative aspect-video w-full rounded-xl overflow-hidden shadow-xl cursor-pointer hover:shadow-2xl transition-shadow duration-300 border border-(--dark)/10 dark:border-white/10 focus-visible:ring-2 focus-visible:ring-blue-500"
                   onClick={(event) => openModal(index, event)}
                   aria-label={`Open ${project.title} screenshot ${index + 1} of ${project.gallery.length}`}
                 >
@@ -543,21 +541,21 @@ export default function ProjectDetail({ project }) {
       {project.caseStudy && (
         <section className="py-20 px-6 md:px-16">
           <div className="max-w-4xl mx-auto">
-            <h2 className="scroll-reveal text-3xl md:text-4xl font-bold mb-16 text-center text-[var(--dark)] dark:text-white">
+            <h2 className="scroll-reveal text-3xl md:text-4xl font-bold mb-16 text-center text-(--dark) dark:text-white">
               Challenges & Solutions
             </h2>
 
             <div className="grid md:grid-cols-2 gap-8">
               <div className="scroll-reveal bg-red-500/10 backdrop-blur-sm p-8 rounded-xl border border-red-500/20">
-                <h3 className="text-xl font-semibold mb-4 text-red-400">Challenge</h3>
-                <p className="text-[var(--dark)]/80 dark:text-white/80 leading-relaxed">
+                <h3 className="text-xl font-semibold mb-4 text-red-700 dark:text-red-400">Challenge</h3>
+                <p className="text-(--dark)/80 dark:text-white/80 leading-relaxed">
                   {project.caseStudy.challenge}
                 </p>
               </div>
 
               <div className="scroll-reveal bg-green-500/10 backdrop-blur-sm p-8 rounded-xl border border-green-500/20">
-                <h3 className="text-xl font-semibold mb-4 text-green-400">Solution</h3>
-                <p className="text-[var(--dark)]/80 dark:text-white/80 leading-relaxed">
+                <h3 className="text-xl font-semibold mb-4 text-green-700 dark:text-green-400">Solution</h3>
+                <p className="text-(--dark)/80 dark:text-white/80 leading-relaxed">
                   {project.caseStudy.solution}
                 </p>
               </div>
@@ -570,7 +568,7 @@ export default function ProjectDetail({ project }) {
       <section className="py-20 px-6 md:px-16 text-center">
         <div className="max-w-2xl mx-auto">
           <div className="scroll-reveal">
-            <h2 className="text-2xl md:text-3xl font-bold mb-8 text-[var(--dark)] dark:text-white">
+            <h2 className="text-2xl md:text-3xl font-bold mb-8 text-(--dark) dark:text-white">
               Interested in this project?
             </h2>
             <div className="flex flex-wrap justify-center gap-4">
@@ -591,10 +589,9 @@ export default function ProjectDetail({ project }) {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => {
-                    trackGithubClick('project');
                     trackProjectCodeClick(project.title, 'detail_footer');
                   }}
-                  className="bg-transparent border-2 border-[var(--dark)]/20 dark:border-white/20 hover:bg-[var(--dark)]/10 dark:hover:bg-white/10 text-[var(--dark)] dark:text-white px-8 py-4 rounded-xl font-bold transition-all duration-300 transform hover:scale-105 backdrop-blur-sm"
+                  className="bg-transparent border-2 border-(--dark)/20 dark:border-white/20 hover:bg-(--dark)/10 dark:hover:bg-white/10 text-(--dark) dark:text-white px-8 py-4 rounded-xl font-bold transition-all duration-300 transform hover:scale-105 backdrop-blur-sm"
                 >
                   View Source Code
                 </Link>
@@ -662,7 +659,7 @@ export default function ProjectDetail({ project }) {
 
             {/* Image Container */}
             <div className="relative flex items-center justify-center w-full h-full p-4">
-              <div className="relative w-full max-w-5xl max-h-full rounded-2xl overflow-y-auto overflow-x-hidden shadow-2xl border border-[var(--dark)]/10 dark:border-white/10 bg-[var(--light)]/5 dark:bg-white/5">
+              <div className="relative w-full max-w-5xl max-h-full rounded-2xl overflow-y-auto overflow-x-hidden shadow-2xl border border-(--dark)/10 dark:border-white/10 bg-(--light)/5 dark:bg-white/5">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={project.gallery[selectedImage]}

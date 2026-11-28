@@ -1,6 +1,6 @@
 # Swapnil Sanap
 
-> Full-stack and AI software engineer (Next.js, React, Node.js, Python, FastAPI, AWS, Claude API) based in Pune, India. University of Illinois Springfield alumnus, working at DXC Technology. Open to full-time roles and freelance projects.
+> Full-stack and AI software engineer (Next.js, React, Node.js, Python, FastAPI, AWS, Claude Code, Claude API, Gemini API) based in Pune, India. University of Illinois Springfield alumnus, working at DXC Technology. Open to full-time roles and freelance projects.
 
 ## Pages
 - [Home / Portfolio](https://swapnilsanap7.com): about, experience, skills, projects, contact

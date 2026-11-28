@@ -9,14 +9,14 @@ gsap.registerPlugin(ScrollTrigger);
 
 const techIcons = [
   { src: '/icons/react.svg', name: 'React' },
+  { src: '/icons/next.js.svg', name: 'Next.js' },
+  { src: '/icons/ts.svg', name: 'TypeScript' },
+  { src: '/icons/claude.svg', name: 'Claude AI' },
+  { src: '/icons/google-gemini.svg', name: 'Gemini AI' },
   { src: '/icons/node.svg', name: 'Node.js' },
   { src: '/icons/tailwind.svg', name: 'Tailwind CSS' },
-  { src: '/icons/google-gemini.svg', name: 'Gemini AI' },
   { src: '/icons/js.svg', name: 'JavaScript' },
-  { src: '/icons/ts.svg', name: 'TypeScript' },
-  { src: '/icons/next.js.svg', name: 'Next.js' },
   { src: '/icons/git.svg', name: 'Git' },
-  { src: '/icons/mysql.svg', name: 'MySQL' },
 ];
 
 export default function TechCloud() {

@@ -70,7 +70,7 @@ export default function AboutPage() {
               <p className="mt-3 text-sm sm:text-base leading-relaxed text-(--dark)/80 dark:text-white/80">
                 At DXC Technology, I work with Python services, machine-learning workflows, and LLM integrations.
                 Previously, I built and improved web and mobile experiences for the University of Illinois Springfield
-                using React, Node.js, and React Native. My own projects use Next.js, Tailwind CSS, Firebase, and the Gemini API.
+                using React, Node.js, and React Native. My own projects use Next.js, React Native, Tailwind CSS, Firebase, Claude, and the Gemini API.
               </p>
               <p className="mt-3 text-sm sm:text-base leading-relaxed text-(--dark)/80 dark:text-white/80">
                 I&apos;m open to full-time software engineering roles and select freelance web products.

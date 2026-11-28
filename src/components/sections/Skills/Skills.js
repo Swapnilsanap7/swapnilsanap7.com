@@ -8,12 +8,13 @@ import SectionWrapper from '../../layout/SectionWrapper';
 
 gsap.registerPlugin(ScrollTrigger);
 
-// Top 5 skills data
+// Top skills data
 const topSkills = [
   { name: 'Next.js', level: 95, icon: '/icons/next.js.svg', projectLink: '#project' },
   { name: 'React.js', level: 95, icon: '/icons/react.svg', projectLink: '#project' },
   { name: 'TypeScript', level: 90, icon: '/icons/ts.svg', projectLink: '#project' },
   { name: 'Node.js', level: 88, icon: '/icons/node.svg', projectLink: '#project' },
+  { name: 'Claude AI', level: 92, icon: '/icons/claude.svg', projectLink: '#project' },
   { name: 'Gemini AI', level: 88, icon: '/icons/google-gemini.svg', projectLink: '#project' }
 ];
 
@@ -29,7 +30,7 @@ const additionalSkills = [
   },
   {
     category: 'AI & Dev Tooling',
-    skills: ['Claude API', 'Gemini API', 'Claude Code', 'Kiro', 'GitHub Copilot', 'LLMs & Prompting']
+    skills: ['Claude Code', 'Claude API', 'Gemini API', 'Kiro', 'GitHub Copilot', 'LLMs & Prompting']
   },
   {
     category: 'Cloud & CLI',

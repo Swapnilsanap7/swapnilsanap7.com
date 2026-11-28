@@ -71,7 +71,9 @@ export const PROJECTS_DATA = {
       { name: 'TailwindCSS', icon: '/icons/tailwind.svg', description: 'Responsive web styling with dark and light themes.' }
     ],
     gallery: [
-      '/project/safe-spend/hero.png'
+      '/project/safe-spend/hero.png',
+      '/project/safe-spend/gallery-2.png',
+      '/project/safe-spend/gallery-3.png'
     ],
     caseStudy: {
       challenge: 'Manual expense trackers fail salaried UPI-heavy users because incomplete logs create false precision, while bank aggregators raise privacy concerns across web and mobile workflows.',

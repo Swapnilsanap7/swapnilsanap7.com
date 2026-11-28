@@ -43,38 +43,39 @@ export const PROJECTS_DATA = {
   },
   'safe-spend': {
     slug: 'safe-spend',
-    title: 'Safe Spend',
-    subtitle: 'Personal finance app with Gemini receipt OCR and budget coaching',
-    description: 'Next.js and Firebase personal finance app with Gemini 2.5 Flash receipt scanning and a ledger-aware AI coach.',
-    fullDescription: 'Safe Spend is a personal finance web application built with Next.js, Firebase, and Google Gemini. It helps users track cash flow, extract structured transactions from receipt photos, monitor savings goals and monthly bills, and ask questions against their own ledger.',
+    title: 'SafeSpend',
+    subtitle: 'Cross-platform personal finance suite for web and mobile with AI coaching',
+    description: 'Next.js web dashboard and React Native / Expo mobile app synced with Firebase, featuring deterministic safe-to-spend planning, Gmail bank-alert & PDF statement ingestion, receipt OCR, and AI coaching.',
+    fullDescription: 'SafeSpend is a privacy-oriented personal finance suite built across Next.js for the web and React Native (Expo, TypeScript) for mobile, unified by Firebase. It calculates what is genuinely safe to spend until your next income date while protecting upcoming obligations, essentials, and savings targets—combining interactive web analytics, CSV/XLSX imports, read-only Gmail bank-alert sync for Indian banks and UPI, PDF statement extraction, receipt OCR, biometric/PIN protection, and Sage AI smart actions.',
     displayType: 'browser',
     imageSrc: '/project/safe-spend/thumbnail.png',
     detailImage: '/project/safe-spend/hero.png',
     githubLink: 'https://github.com/Swapnilsanap7/safe-spend',
     liveDemoLink: 'https://safe-spend-three.vercel.app/',
-    techStack: ['Next.js', 'TailwindCSS', 'Firebase', 'Gemini AI'],
+    techStack: ['Next.js', 'React Native', 'TypeScript', 'Firebase', 'TailwindCSS'],
     hero: {
-      tagline: 'Personal finance dashboard with receipt OCR and AI coaching',
+      tagline: 'Know what is safe to spend until your next paycheck—across web and mobile',
       mainImage: '/project/safe-spend/hero.png'
     },
     features: [
-      { icon: '🤖', title: 'Ledger-Aware AI Coach', description: 'Ask budgeting questions answered with real-time transaction and goal context.' },
-      { icon: '🧾', title: 'Receipt OCR', description: 'Parse uploaded receipts into categorized ledger entries via Gemini 2.5 Flash.' },
-      { icon: '⚡', title: 'Fast Dashboard Reads', description: 'Parallelized Firestore queries and local session checks keep navigation snappy.' },
-      { icon: '🔒', title: 'Server-Only AI Calls', description: 'Gemini API keys and sensitive processing stay strictly inside Server Actions.' }
+      { icon: '🛡️', title: 'Safe-to-Spend Engine', description: 'Deterministic paise-precision allowance gauge, credit card tracking, health audit, and shortfall recovery plans.' },
+      { icon: '📥', title: 'Multi-Channel Capture', description: 'Read-only Gmail bank/UPI alert sync, PDF/CSV/XLSX statement imports, and camera receipt OCR with deduplication.' },
+      { icon: '🤖', title: 'Sage AI Coach & Actions', description: 'Ledger-aware AI assistant that answers budget questions and proposes batch recategorization, merchant rules, and goals.' },
+      { icon: '🔒', title: 'Cross-Platform & Private', description: 'Real-time Firebase sync between web and Expo mobile apps, with Face ID/PIN lock and Stealth Mode.' }
     ],
     techStackDetailed: [
-      { name: 'Next.js', icon: '/icons/next.js.svg', description: 'App Router with Server Actions for server-side AI and auth handling.' },
-      { name: 'TailwindCSS', icon: '/icons/tailwind.svg', description: 'Utility-first styling with dark and light theme support.' },
-      { name: 'Firebase', icon: '/icons/firebase-light-m.svg', iconDark: '/icons/firebase-dark-m.svg', description: 'Firestore storage and authentication protected by security rules.' },
-      { name: 'Gemini AI', icon: '/icons/google-gemini.svg', description: 'Google Gemini 2.5 Flash for receipt OCR and contextual budgeting advice.' }
+      { name: 'Next.js', icon: '/icons/next.js.svg', description: 'App Router web dashboard with Recharts analytics, Server Actions, and API routes.' },
+      { name: 'React Native', icon: '/icons/react.svg', description: 'Cross-platform Expo mobile companion with biometric lock, haptics, and PDF extraction.' },
+      { name: 'TypeScript', icon: '/icons/ts.svg', description: 'Deterministic safe-to-spend and reconciliation domain engines backed by 19 automated test suites.' },
+      { name: 'Firebase', icon: '/icons/firebase-light-m.svg', iconDark: '/icons/firebase-dark-m.svg', description: 'Authentication and real-time cloud state sync protected by Firestore security rules.' },
+      { name: 'TailwindCSS', icon: '/icons/tailwind.svg', description: 'Responsive web styling with dark and light themes.' }
     ],
     gallery: [
       '/project/safe-spend/hero.png'
     ],
     caseStudy: {
-      challenge: 'Adding AI receipt parsing and conversational advice to a personal finance tracker without exposing API keys or slowing down initial page loads.',
-      solution: 'Moved all Gemini calls into Next.js Server Actions alongside strict Firestore rules, and parallelized ledger reads with local session checks.'
+      challenge: 'Manual expense trackers fail salaried UPI-heavy users because incomplete logs create false precision, while bank aggregators raise privacy concerns across web and mobile workflows.',
+      solution: 'Paired a Next.js web dashboard and a local-first React Native TypeScript domain engine (19 automated test suites) over unified Firebase sync—ingesting verified bank emails, PDF/CSV statements, and receipt OCR with explicit uncertainty and guided recovery.'
     }
   },
   'ecommerce-showcase': {

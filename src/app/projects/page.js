@@ -10,7 +10,7 @@ import {
 
 const TITLE = 'Projects by Swapnil Sanap';
 const DESCRIPTION =
-  'Web apps and AI tools by Swapnil Sanap: Safe Spend, SplitExpense, an ecommerce showcase, and more, built with Next.js, React, Firebase, and Gemini.';
+  'Web, mobile, and AI products by Swapnil Sanap: SafeSpend, SplitExpense, an ecommerce showcase, and more, built with Next.js, React Native, TypeScript, and Firebase.';
 
 export const metadata = {
   title: 'Projects',

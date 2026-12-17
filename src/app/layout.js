@@ -125,7 +125,10 @@ export default function RootLayout({ children }) {
         <meta name="theme-color" content="#0066FF" />
         <meta name="color-scheme" content="light dark" />
       </head>
-      <body className="bg-(--light) dark:bg-(--dark) text-black dark:text-white transition-colors duration-500">
+      <body
+        className="bg-(--light) dark:bg-(--dark) text-black dark:text-white transition-colors duration-500"
+        suppressHydrationWarning
+      >
         {GTM_ENABLED && <GoogleTagManager gtmId={GTM_ID} />}
         {DIRECT_GA_ENABLED && <GoogleAnalytics gaId={GA_ID} />}
         {(GTM_ENABLED || DIRECT_GA_ENABLED) && (

@@ -109,12 +109,25 @@ function isAllowedOrigin(req) {
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
   const origin = req.headers.get('origin');
 
-  if (!siteUrl || !origin) {
+  if (!origin) {
     return process.env.NODE_ENV !== 'production';
   }
 
   try {
-    return new URL(origin).origin === new URL(siteUrl).origin;
+    const parsedOrigin = new URL(origin);
+
+    if (
+      process.env.NODE_ENV !== 'production' &&
+      (parsedOrigin.hostname === 'localhost' || parsedOrigin.hostname === '127.0.0.1')
+    ) {
+      return true;
+    }
+
+    if (!siteUrl) {
+      return false;
+    }
+
+    return parsedOrigin.origin === new URL(siteUrl).origin;
   } catch {
     return false;
   }

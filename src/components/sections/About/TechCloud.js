@@ -7,46 +7,74 @@ import { useEffect, useRef } from 'react';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const techIcons = [
-  { src: '/icons/react.svg', name: 'React' },
-  { src: '/icons/next.js.svg', name: 'Next.js' },
-  { src: '/icons/ts.svg', name: 'TypeScript' },
-  { src: '/icons/claude.svg', name: 'Claude AI' },
-  { src: '/icons/google-gemini.svg', name: 'Gemini AI' },
-  { src: '/icons/node.svg', name: 'Node.js' },
-  { src: '/icons/tailwind.svg', name: 'Tailwind CSS' },
-  { src: '/icons/js.svg', name: 'JavaScript' },
-  { src: '/icons/git.svg', name: 'Git' },
+// Each row scrolls independently (alternating direction) for a seamless loop.
+const techRows = [
+  [
+    { src: '/icons/react.svg', name: 'React' },
+    { src: '/icons/next.js.svg', name: 'Next.js' },
+    { src: '/icons/ts.svg', name: 'TypeScript' },
+    { src: '/icons/js.svg', name: 'JavaScript' },
+    { src: '/icons/tailwind.svg', name: 'Tailwind CSS' },
+  ],
+  [
+    { src: '/icons/node.svg', name: 'Node.js' },
+    { src: '/icons/express.svg', name: 'Express' },
+    { src: '/icons/mongodb.svg', name: 'MongoDB' },
+    { src: '/icons/postgresql.svg', name: 'PostgreSQL' },
+    { src: '/icons/mysql.svg', name: 'MySQL' },
+    { src: '/icons/git.svg', name: 'Git' },
+  ],
+  [
+    { src: '/icons/python.svg', name: 'Python' },
+    { src: '/icons/claude.svg', name: 'Claude' },
+    { src: '/icons/google-gemini.svg', name: 'Gemini' },
+    { src: '/icons/html.svg', name: 'HTML' },
+    { src: '/icons/css.svg', name: 'CSS' },
+  ],
 ];
 
-export default function TechCloud() {
-  const scrollRef = useRef(null);
-  const containerRef = useRef(null);
-  const tlRef = useRef(null);
+// Repeat each row's icons so one copy is always wider than the container.
+const REPEAT = 2;
 
-  // Turn icons into rows of 3 automatically
-  const rows = [];
-  for (let i = 0; i < techIcons.length; i += 3) {
-    rows.push(techIcons.slice(i, i + 3));
-  }
+function Tile({ tech, decorative }) {
+  return (
+    <div
+      title={tech.name}
+      className="shrink-0 w-14 h-14 rounded-xl bg-white/90 shadow-md flex items-center justify-center transition-transform duration-300 hover:scale-110"
+    >
+      <Image
+        src={tech.src}
+        alt={decorative ? '' : `${tech.name} logo`}
+        width={40}
+        height={40}
+        className="w-9 h-9 object-contain"
+      />
+    </div>
+  );
+}
+
+export default function TechCloud() {
+  const containerRef = useRef(null);
+  const trackRefs = useRef([]);
+  const tweensRef = useRef([]);
 
   useEffect(() => {
-    const el = scrollRef.current;
-    if (!el || !containerRef.current) return;
-
+    if (!containerRef.current) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const ctx = gsap.context(() => {
-      const tl = gsap.to(el, {
-        x: '-50%',
-        duration: 20,
-        repeat: -1,
-        ease: 'linear',
+      tweensRef.current = trackRefs.current.map((el, i) => {
+        if (!el) return null;
+        const reverse = i % 2 === 1;
+        gsap.set(el, { xPercent: reverse ? -50 : 0 });
+        return gsap.to(el, {
+          xPercent: reverse ? 0 : -50,
+          duration: 22 + i * 4,
+          repeat: -1,
+          ease: 'none',
+        });
       });
 
-      tlRef.current = tl;
-
-      // Scroll fade effect
       gsap.from(containerRef.current, {
         scrollTrigger: {
           trigger: containerRef.current,
@@ -63,49 +91,50 @@ export default function TechCloud() {
     return () => ctx.revert();
   }, []);
 
+  const setPaused = (paused) =>
+    tweensRef.current.forEach((t) => t && (paused ? t.pause() : t.resume()));
+
   return (
     <div
       ref={containerRef}
-      className="relative overflow-hidden py-6"
+      className="relative overflow-hidden py-6 flex flex-col gap-4"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
       style={{
         WebkitMaskImage:
-          'linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%)',
+          'linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%)',
         maskImage:
-          'linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%)',
-        WebkitMaskRepeat: 'no-repeat',
-        maskRepeat: 'no-repeat',
+          'linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%)',
       }}
     >
-      <div
-        ref={scrollRef}
-        className="flex gap-12 w-[200%]"
-        style={{ willChange: 'transform' }}
-        onMouseEnter={() => tlRef.current?.pause()}
-        onMouseLeave={() => tlRef.current?.resume()}
-      >
-        {[...Array(2)].map((_, cloneIdx) => (
-          <div key={cloneIdx} className="flex flex-col gap-4">
-            {rows.map((row, i) => (
-              <div key={i} className={`flex gap-4 ${i % 2 !== 0 ? 'ml-6' : ''}`}>
-                {row.map((tech, j) => (
-                  <div
-                    key={tech.name}
-                    className="transition-transform duration-300 hover:scale-125 hover:drop-shadow-lg"
-                  >
-                    <Image
-                      src={tech.src}
-                      alt={cloneIdx === 0 ? `${tech.name} logo` : ''}
-                      width={48}
-                      height={48}
-                      className="w-12 h-12 object-contain"
-                    />
-                  </div>
-                ))}
-              </div>
-            ))}
-          </div>
-        ))}
-      </div>
+      {techRows.map((row, rowIdx) => (
+        <div
+          key={rowIdx}
+          ref={(el) => (trackRefs.current[rowIdx] = el)}
+          className="flex w-max gap-4 motion-reduce:w-auto motion-reduce:flex-wrap motion-reduce:justify-center"
+          style={{ willChange: 'transform' }}
+        >
+          {[0, 1].map((copy) => (
+            <div
+              key={copy}
+              aria-hidden={copy === 1 ? 'true' : undefined}
+              className={`flex gap-4 pr-4 ${copy === 1 ? 'motion-reduce:hidden' : 'motion-reduce:flex-wrap motion-reduce:justify-center'}`}
+            >
+              {Array.from({ length: REPEAT }).flatMap((_, r) =>
+                row.map((tech) => (
+                  <Tile
+                    key={`${r}-${tech.name}`}
+                    tech={tech}
+                    decorative={copy === 1 || r > 0}
+                  />
+                ))
+              )}
+            </div>
+          ))}
+        </div>
+      ))}
     </div>
   );
 }

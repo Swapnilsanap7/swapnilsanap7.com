@@ -244,16 +244,25 @@ export default function Contact() {
 
         setErrors({});
         resetTurnstile();
-      } else if (response.status === 429) {
-        setErrors({ form: 'Too many messages sent. Please try again later.' });
-        setSubmitStatus('error');
-        resetTurnstile();
-      } else if (response.status === 403) {
-        setErrors({ form: 'Verification failed. Please refresh and try again.' });
-        setSubmitStatus('error');
-        resetTurnstile();
       } else {
-        throw new Error('Failed to send message');
+        const errorData = await response.json().catch(() => ({}));
+
+        if (response.status === 429) {
+          setErrors({ form: 'Too many messages sent. Please try again later.' });
+          setSubmitStatus('error');
+          resetTurnstile();
+        } else if (response.status === 403) {
+          setErrors({
+            form:
+              errorData.error === 'Verification failed'
+                ? 'Verification failed. Please refresh and try again.'
+                : 'Request blocked by origin check. Please refresh and try again.',
+          });
+          setSubmitStatus('error');
+          resetTurnstile();
+        } else {
+          throw new Error(errorData.error || 'Failed to send message');
+        }
       }
     } catch (error) {
       console.error('Form submission error:', error);
@@ -323,13 +332,13 @@ export default function Contact() {
                 {/* Honeypot field for spam protection */}
                 <input
                   type="text"
-                  name="website"
+                  name="contact_hp_field"
                   value={honeypot}
                   onChange={(e) => setHoneypot(e.target.value)}
-                  className="sr-only"
+                  className="hidden"
                   aria-hidden="true"
-                  tabIndex="-1"
-                  autoComplete="off"
+                  tabIndex={-1}
+                  autoComplete="new-password"
                 />
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>

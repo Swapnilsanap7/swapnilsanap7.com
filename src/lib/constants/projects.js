@@ -4,6 +4,43 @@
  */
 
 export const PROJECTS_DATA = {
+  'doc-eval-bench': {
+    slug: 'doc-eval-bench',
+    title: 'doc-eval-bench',
+    subtitle: 'AI evaluation harness that measures document-extraction models instead of guessing',
+    description: 'Benchmark and eval harness for invoice extraction: 40 stratified PDFs, deterministic scoring (schema, math invariants, Hungarian line-item F1), live results with free models — 100% F1 on text documents and 100% on degraded scans.',
+    fullDescription: 'doc-eval-bench is an exam paper for AI models that read invoices. Forty realistic invoice/PO PDFs across four difficulty tiers (clean digital, complex tables, degraded scans, edge cases) each carry a validated ground-truth answer key. Four interchangeable pipelines — text extraction plus small LLM, layout-aware parsing, native VLM, and open-weights VLM — are scored deterministically with schema validation, arithmetic reconciliation, critical-field exact match, and order-invariant Hungarian line-item F1. No LLM-as-judge. Live-verified free: a tiny 1.7B model scored 100% F1 on every document with a text layer, and qwen2.5vl:7b via local Ollama scored 100% on all 10 degraded scans.',
+    displayType: 'browser',
+    imageSrc: '/project/doc-eval-bench/thumbnail.svg',
+    detailImage: '/project/doc-eval-bench/hero.svg',
+    githubLink: 'https://github.com/Swapnilsanap7/doc-eval-bench',
+    liveDemoLink: 'https://doc-eval-bench.vercel.app',
+    techStack: ['Python', 'Pydantic', 'Ollama', 'Next.js', 'GitHub Actions'],
+    hero: {
+      tagline: 'Measured, not just prompted — 100% F1 on text docs and scans, both with free models',
+      mainImage: '/project/doc-eval-bench/hero.svg'
+    },
+    features: [
+      { icon: '🎯', title: 'Deterministic Scoring', description: 'Schema validation with repair retry, math-invariant reconciliation, and Hungarian line-item F1 — no LLM-as-judge.' },
+      { icon: '🧾', title: '40 Stratified Documents', description: 'Clean digital, complex tables, degraded scans with zero text layer, and edge cases, each with a validated ground-truth key.' },
+      { icon: '🔀', title: '4 Interchangeable Pipelines', description: 'Text + small LLM, layout-aware parsing, native VLM, and open-weights VLM behind one scorer, so numbers stay comparable.' },
+      { icon: '📊', title: 'Live Dashboard + CI Gate', description: 'Static Next.js leaderboard with JSON diff viewer, OpenTelemetry traces, FastMCP server, and a GitHub Actions regression gate.' }
+    ],
+    techStackDetailed: [
+      { name: 'Python', icon: '/icons/python.svg', description: 'Eval runner, pipelines, and scorer with 16 passing tests.' },
+      { name: 'Next.js', icon: '/icons/next.js.svg', description: 'Static results dashboard deployed on Vercel.' },
+      { name: 'TailwindCSS', icon: '/icons/tailwind.svg', description: 'Dashboard styling with leaderboard, Pareto chart, and diff viewer.' }
+    ],
+    gallery: [
+      '/project/doc-eval-bench/hero.svg',
+      '/project/doc-eval-bench/gallery-2.svg',
+      '/project/doc-eval-bench/gallery-3.svg'
+    ],
+    caseStudy: {
+      challenge: 'Teams pick document-extraction models by demo quality, then discover silent failures on scans, tables, and totals in production.',
+      solution: 'Built a ground-truth benchmark with deterministic scoring and ran it live for free: text pipelines are perfect where a text layer exists and score 0% on scans, while a free vision model scores 100% on all 10 scans — so routing by text density is measured, not guessed.'
+    }
+  },
   'portfolio-website': {
     slug: 'portfolio-website',
     title: 'Portfolio Website',

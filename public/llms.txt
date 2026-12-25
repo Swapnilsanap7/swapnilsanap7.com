@@ -7,6 +7,7 @@
 - [About](https://swapnilsanap7.com/about): bio, experience timeline, education, and selected projects
 - [Projects](https://swapnilsanap7.com/projects): index of all project case studies
 - [Resume](https://swapnilsanap7.com/resume): full HTML resume and PDF download
+- [doc-eval-bench](https://swapnilsanap7.com/projects/doc-eval-bench): AI evaluation harness and document-parser benchmark — 40 stratified invoice PDFs, deterministic scoring, 100% F1 on text documents and degraded scans with free models (Python, Pydantic, Ollama, Next.js)
 - [SafeSpend](https://swapnilsanap7.com/projects/safe-spend): cross-platform personal finance suite for web and mobile (Next.js, React Native, TypeScript, Firebase)
 - [SplitExpense](https://swapnilsanap7.com/projects/splitxpense): bill-splitting web app (Next.js, Firebase)
 - [Ecommerce Showcase](https://swapnilsanap7.com/projects/ecommerce-showcase): responsive ecommerce UI (HTML, CSS, JS)
@@ -16,5 +17,6 @@
 ## Profiles
 - [GitHub](https://github.com/Swapnilsanap7)
 - [LinkedIn](https://www.linkedin.com/in/swapnilsanap7/)
+- [X](https://x.com/swapnilsanap7)
 - Contact: hello@swapnilsanap7.com
 

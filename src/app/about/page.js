@@ -22,7 +22,7 @@ export const metadata = {
     siteName: 'Swapnil Sanap Portfolio',
     title: TITLE,
     description: DESCRIPTION,
-    images: [{ url: '/og.png', width: 1200, height: 630, alt: 'Swapnil Sanap - Full Stack Developer' }],
+    images: [{ url: '/og.png', width: 1731, height: 909, alt: 'Swapnil Sanap - Full Stack Developer' }],
   },
   twitter: {
     card: 'summary_large_image',

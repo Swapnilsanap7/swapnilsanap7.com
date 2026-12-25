@@ -65,8 +65,8 @@ export const metadata = {
     images: [
       {
         url: '/og.png',
-        width: 1200,
-        height: 630,
+        width: 1731,
+        height: 909,
         alt: 'Swapnil Sanap - Full Stack Developer',
         type: 'image/png',
       },

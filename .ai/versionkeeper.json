@@ -1,0 +1,44 @@
+{
+  "versionkeeper": 1,
+  "project": "swapnilsanap7.com",
+  "detection": {
+    "stack": "next-web",
+    "apps": [
+      { "name": "web", "path": ".", "stack": "next", "destination": "vercel" }
+    ],
+    "confidence": 1.0,
+    "confirmedByHuman": true,
+    "confirmedAt": "2026-12-25"
+  },
+  "preferences": {
+    "confirmMajor": true,
+    "confirmMinor": true,
+    "autoPatch": true,
+    "tagPrefix": "v",
+    "fewGoodCommits": true
+  },
+  "current": {
+    "web": { "version": "0.1.1" }
+  },
+  "history": [
+    {
+      "version": "0.1.1",
+      "app": "web",
+      "date": "2026-12-25",
+      "bump": "patch",
+      "reason": "Fix doc-eval-bench project card image (designed 800x1200 card instead of cropped dashboard screenshot). No feature or flow change, so patch. 0.1.0 was the untouched Next.js placeholder version; real tracking starts here.",
+      "evidence": ["f250432"],
+      "added": ["CHANGELOG.md", ".ai/versionkeeper.json (Versionkeeper memory)"],
+      "fixed": ["doc-eval-bench card thumbnail unreadable center-crop"],
+      "removed": [],
+      "knownBugs": [],
+      "remaining": ["Rep & Recipe portfolio listing deferred by owner", "Portfolio location still says Pune (owner decision pending)"],
+      "tag": null,
+      "confirmedByHuman": true
+    }
+  ],
+  "openItems": [
+    { "id": "rep-recipe-listing", "title": "Add Rep & Recipe to portfolio when owner says yes", "since": "0.1.1", "status": "open" },
+    { "id": "location-pune-indore", "title": "Decide Pune vs Indore on portfolio", "since": "0.1.1", "status": "open" }
+  ]
+}

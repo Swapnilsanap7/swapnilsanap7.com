@@ -61,14 +61,14 @@ export default function ResumePage() {
               <span className="font-medium text-(--dark) dark:text-white">Pune, India</span>
               <span aria-hidden="true" className="opacity-40">·</span>
               <a
-                href="mailto:hello@swapnilsanap7.com"
+                href="mailto:hello@swapnilsanap7.com" data-track-event="email_click" data-track-location="resume_page"
                 className="text-blue-600 dark:text-blue-400 hover:underline font-medium"
               >
                 hello@swapnilsanap7.com
               </a>
               <span aria-hidden="true" className="opacity-40">·</span>
               <a
-                href="https://www.linkedin.com/in/swapnilsanap7/"
+                href="https://www.linkedin.com/in/swapnilsanap7/" data-track-event="linkedin_click" data-track-location="resume_page"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
@@ -77,7 +77,7 @@ export default function ResumePage() {
               </a>
               <span aria-hidden="true" className="opacity-40">·</span>
               <a
-                href="https://github.com/Swapnilsanap7"
+                href="https://github.com/Swapnilsanap7" data-track-event="github_click" data-track-location="resume_page"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
@@ -117,13 +117,13 @@ export default function ResumePage() {
           </p>
           <div className="flex flex-wrap gap-3">
             <Link
-              href="/projects"
+              href="/projects" data-track-event="navigation_click" data-track-location="resume_page" data-track-destination="/projects"
               className="inline-flex items-center justify-center min-h-11 px-4 py-2 rounded-xl border border-(--dark)/15 dark:border-white/15 hover:bg-(--dark)/5 dark:hover:bg-white/10 text-sm font-semibold text-(--dark) dark:text-white transition-colors"
             >
               Browse Projects
             </Link>
             <Link
-              href="/about"
+              href="/about" data-track-event="navigation_click" data-track-location="resume_page" data-track-destination="/about"
               className="inline-flex items-center justify-center min-h-11 px-4 py-2 rounded-xl border border-(--dark)/15 dark:border-white/15 hover:bg-(--dark)/5 dark:hover:bg-white/10 text-sm font-semibold text-(--dark) dark:text-white transition-colors"
             >
               About Me

@@ -51,7 +51,7 @@ export default function Footer() {
       {/* Scroll to Top Button */}
       {showScroll && (
         <button
-          onClick={scrollToTop}
+          data-track-event="navigation_click" data-track-location="footer" data-track-destination="top" onClick={scrollToTop}
           className="fixed bottom-20 right-6 bg-black/10 dark:bg-white/10 text-black dark:text-white p-2.5 rounded-full backdrop-blur-lg hover:bg-black/20 dark:hover:bg-white/20 transition-all duration-300 z-50 shadow-md hover:scale-110 active:scale-95"
           aria-label="Scroll to top"
         >
@@ -66,9 +66,9 @@ export default function Footer() {
           <div className="w-full text-sm text-center md:text-base order-2 md:order-1">
             © {new Date().getFullYear()} Swapnil Sanap. All rights reserved. Built with Next.js & TailwindCSS.
             <nav aria-label="Footer" className="mt-2 flex justify-center gap-4 text-sm">
-              <Link href="/about" className="hover:underline">About</Link>
-              <Link href="/projects" className="hover:underline">Projects</Link>
-              <Link href="/resume" className="hover:underline">Resume</Link>
+              <Link href="/about" data-track-event="navigation_click" data-track-location="footer" data-track-destination="/about" className="hover:underline">About</Link>
+              <Link href="/projects" data-track-event="navigation_click" data-track-location="footer" data-track-destination="/projects" className="hover:underline">Projects</Link>
+              <Link href="/resume" data-track-event="navigation_click" data-track-location="footer" data-track-destination="/resume" className="hover:underline">Resume</Link>
             </nav>
           </div>
 

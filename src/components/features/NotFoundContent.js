@@ -5,10 +5,15 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useRef } from 'react';
 import CodeSnippet from '../ui/CodeSnippet';
+import { trackNotFoundRecovery, trackPageNotFound } from '../../lib/config/analytics';
 
 export default function NotFoundContent() {
   const bugRef = useRef(null);
   const textRef = useRef(null);
+
+  useEffect(() => {
+    trackPageNotFound(window.location.pathname, document.referrer);
+  }, []);
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -76,7 +81,7 @@ export default function NotFoundContent() {
 
         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mt-8">
           <Link
-            href="/"
+            href="/" onClick={() => trackNotFoundRecovery('/')}
             className="inline-block px-6 py-3 bg-green-500 text-black font-bold rounded hover:bg-green-400 transition"
             aria-label="Return to Swapnil Sanap portfolio homepage"
           >
@@ -84,7 +89,7 @@ export default function NotFoundContent() {
           </Link>
 
           <Link
-            href="/#project"
+            href="/#project" onClick={() => trackNotFoundRecovery('/#project')}
             className="text-emerald-700 dark:text-green-400 hover:text-emerald-800 dark:hover:text-green-300 transition-colors font-medium"
           >
             View Projects

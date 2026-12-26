@@ -6,6 +6,7 @@ import SectionWrapper from '../../layout/SectionWrapper';
 import Magnetic from '../../ui/Magnetic';
 import ResumeButton from '../../ui/ResumeButton';
 import ResumeDownloadLink from '../../ui/ResumeDownloadLink';
+import { trackHeroCtaClick } from '../../../lib/config/analytics';
 
 export default function Hero() {
   return (
@@ -47,6 +48,7 @@ export default function Hero() {
           <Magnetic>
             <Link
               href="#contact"
+              onClick={() => trackHeroCtaClick('Contact Me', '#contact')}
               className="bg-blue-500 hover:bg-blue-600 text-white px-6 py-2 rounded-xl transition-all duration-300 shadow-md w-full text-center hover:shadow-[0_0_20px_rgba(59,130,246,0.5)] block"
             >
               Contact Me

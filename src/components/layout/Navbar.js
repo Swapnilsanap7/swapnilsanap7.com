@@ -6,7 +6,7 @@ import { Caveat } from 'next/font/google';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { trackThemeToggle } from '../../lib/config/analytics';
+import { trackNavigationClick, trackThemeToggle } from '../../lib/config/analytics';
 
 gsap.registerPlugin(ScrollToPlugin);
 
@@ -67,7 +67,7 @@ export default function Navbar() {
         <div className="bg-white/20 dark:bg-black/20 backdrop-blur-md border border-white/30 dark:border-gray-600/30 rounded-full px-8 py-4 shadow-lg flex items-center justify-between w-full max-w-4xl">
           
           {/* Left: Logo (stuck to left border) */}
-          <Link href="/" className="flex items-center space-x-2 transition-transform duration-200 active:scale-95 hover:opacity-80">
+          <Link href="/" onClick={() => trackNavigationClick('/', 'navbar')} className="flex items-center space-x-2 transition-transform duration-200 active:scale-95 hover:opacity-80">
             <Image 
               src="/assets/favicons/main-logo.svg" 
               alt="Logo" 
@@ -83,11 +83,11 @@ export default function Navbar() {
           <div className="flex items-center">
             {/* Desktop Nav */} 
             <div className="hidden md:flex space-x-6">
-              <Link href="/#about" className="text-gray-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors font-medium" onClick={(e) => handleSmoothScroll(e, 'about')}>About</Link>
-              <Link href="/#skills" className="text-gray-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors font-medium" onClick={(e) => handleSmoothScroll(e, 'skills')}>Skills</Link>
-              <Link href="/#experience" className="text-gray-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors font-medium" onClick={(e) => handleSmoothScroll(e, 'experience')}>Experience</Link>
-              <Link href="/#project" className="text-gray-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors font-medium" onClick={(e) => handleSmoothScroll(e, 'project')}>Projects</Link>
-              <Link href="/#contact" className="text-gray-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors font-medium" onClick={(e) => handleSmoothScroll(e, 'contact')}>Contact</Link>
+              <Link href="/#about" className="text-gray-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors font-medium" onClick={(e) => { trackNavigationClick('#about', 'navbar'); handleSmoothScroll(e, 'about'); }}>About</Link>
+              <Link href="/#skills" className="text-gray-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors font-medium" onClick={(e) => { trackNavigationClick('#skills', 'navbar'); handleSmoothScroll(e, 'skills'); }}>Skills</Link>
+              <Link href="/#experience" className="text-gray-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors font-medium" onClick={(e) => { trackNavigationClick('#experience', 'navbar'); handleSmoothScroll(e, 'experience'); }}>Experience</Link>
+              <Link href="/#project" className="text-gray-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors font-medium" onClick={(e) => { trackNavigationClick('#project', 'navbar'); handleSmoothScroll(e, 'project'); }}>Projects</Link>
+              <Link href="/#contact" className="text-gray-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors font-medium" onClick={(e) => { trackNavigationClick('#contact', 'navbar'); handleSmoothScroll(e, 'contact'); }}>Contact</Link>
             </div>
 
             {/* Hamburger (Mobile) */}
@@ -133,6 +133,7 @@ export default function Navbar() {
               key={item.id}
               href={`/#${item.id}`}
               onClick={(e) => {
+                trackNavigationClick(`#${item.id}`, 'mobile_menu');
                 handleSmoothScroll(e, item.id);
                 setMenuOpen(false);
               }}

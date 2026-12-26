@@ -5,6 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useEffect, useRef, useState } from 'react';
 import {
   trackContactForm,
+  trackContactFormError,
   trackContactSectionView,
   trackEmailClick,
   trackGithubClick,
@@ -202,10 +203,12 @@ export default function Contact() {
     }
 
     if (!validateForm()) {
+      trackContactFormError('validation', Object.keys(errors)[0]);
       return;
     }
 
     if (TURNSTILE_SITE_KEY && !turnstileToken) {
+      trackContactFormError('turnstile');
       setErrors({ form: 'Please complete the verification before sending.' });
       setSubmitStatus('error');
       return;
@@ -248,10 +251,12 @@ export default function Contact() {
         const errorData = await response.json().catch(() => ({}));
 
         if (response.status === 429) {
+          trackContactFormError('rate_limit');
           setErrors({ form: 'Too many messages sent. Please try again later.' });
           setSubmitStatus('error');
           resetTurnstile();
         } else if (response.status === 403) {
+          trackContactFormError(errorData.error === 'Verification failed' ? 'turnstile' : 'blocked');
           setErrors({
             form:
               errorData.error === 'Verification failed'
@@ -265,6 +270,7 @@ export default function Contact() {
         }
       }
     } catch (error) {
+      trackContactFormError('network');
       console.error('Form submission error:', error);
       setSubmitStatus('error');
       resetTurnstile();

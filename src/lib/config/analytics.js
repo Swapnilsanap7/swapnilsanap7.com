@@ -11,7 +11,9 @@ const isProductionBrowser = () => (
   && process.env.NODE_ENV === 'production'
 );
 
-const canPushToGTM = () => isProductionBrowser() && Boolean(GTM_ID);
+// ONE delivery path: direct GA by default. GTM only loads/pushes in 'gtm' mode,
+// so events can never double-count through both.
+const canPushToGTM = () => isProductionBrowser() && ANALYTICS_MODE === 'gtm' && Boolean(GTM_ID);
 const canSendDirectGA = () => (
   isProductionBrowser()
   && ANALYTICS_MODE === 'direct'
@@ -221,3 +223,21 @@ export const trackSectionView = (sectionId) => {
     params: { section_id: sectionId },
   });
 };
+
+// --- Added 2026-12-27: close tracking gaps ---
+export const trackHeroCtaClick = (ctaLabel = 'Contact Me', destination = '#contact') =>
+  event({ action: 'hero_cta_click', category: 'engagement', label: ctaLabel, params: { cta_label: ctaLabel, destination, location: 'hero' } });
+export const trackContactFormError = (errorType, field) =>
+  event({ action: 'contact_form_error', category: 'engagement', label: errorType, params: { error_type: errorType, ...(field ? { field } : {}) } });
+export const trackSkillClick = (skillName) =>
+  event({ action: 'skill_click', category: 'engagement', label: skillName, params: { skill_name: skillName, location: 'skills' } });
+export const trackGalleryOpen = (projectName, imageIndex) =>
+  event({ action: 'project_gallery_open', category: 'engagement', label: projectName, params: { project_name: projectName, image_index: imageIndex } });
+export const trackGalleryNav = (projectName, direction, imageIndex) =>
+  event({ action: 'project_gallery_nav', category: 'engagement', label: projectName, params: { project_name: projectName, direction, image_index: imageIndex } });
+export const trackNavigationClick = (destination, location = 'navbar') =>
+  event({ action: 'navigation_click', category: 'engagement', label: destination, params: { destination, location } });
+export const trackPageNotFound = (pagePath, referrer) =>
+  event({ action: 'page_not_found', category: 'engagement', label: pagePath, params: { page_path: pagePath, referrer: referrer || '' } });
+export const trackNotFoundRecovery = (destination) =>
+  event({ action: 'not_found_recovery_click', category: 'engagement', label: destination, params: { destination, location: 'not_found' } });

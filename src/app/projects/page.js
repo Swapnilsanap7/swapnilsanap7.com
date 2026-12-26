@@ -60,6 +60,7 @@ export default function ProjectsPage() {
           >
             <Link
               href={`/projects/${project.slug}`}
+              data-track-event="project_card_click" data-track-location="projects_page" data-track-project-name={project.title}
               className="relative aspect-video w-full overflow-hidden bg-black/10 dark:bg-black/30 block"
               aria-label={`Open ${project.title} case study`}
             >
@@ -108,6 +109,7 @@ export default function ProjectsPage() {
                 {project.liveDemoLink && (
                   <a
                     href={project.liveDemoLink}
+                    data-track-event="live_demo_click" data-track-location="projects_page" data-track-project-name={project.title}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`${project.title} Live Demo`}
@@ -119,6 +121,7 @@ export default function ProjectsPage() {
                 {project.githubLink && (
                   <a
                     href={project.githubLink}
+                    data-track-event="project_code_click" data-track-location="projects_page" data-track-project-name={project.title}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`${project.title} GitHub repository`}

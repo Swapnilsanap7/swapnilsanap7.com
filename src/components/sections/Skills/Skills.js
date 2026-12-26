@@ -5,6 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Image from 'next/image';
 import { useEffect, useRef } from 'react';
 import SectionWrapper from '../../layout/SectionWrapper';
+import { trackSkillClick } from '../../../lib/config/analytics';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -127,7 +128,7 @@ export default function Skills() {
               key={skill.name}
               ref={el => skillCardsRef.current[index] = el}
               className="group flex flex-col items-center gap-3 p-4 rounded-xl transition-all duration-300 cursor-pointer focus-visible:ring-2 focus-visible:ring-blue-500"
-              onClick={() => handleIconClick(skill)}
+              onClick={() => { trackSkillClick(skill.name); handleIconClick(skill); }}
               title="Click to see related projects"
               aria-label={`View projects using ${skill.name}`}
             >

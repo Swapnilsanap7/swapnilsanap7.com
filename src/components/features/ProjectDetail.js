@@ -7,6 +7,8 @@ import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import {
+  trackGalleryNav,
+  trackGalleryOpen,
   trackLiveDemoClick,
   trackProjectCodeClick,
   trackProjectView,
@@ -150,6 +152,7 @@ export default function ProjectDetail({ project }) {
 
   const openModal = (index, event) => {
     modalOpenerRef.current = event.currentTarget;
+    trackGalleryOpen(project.title, index);
     setSelectedImage(index);
     setIsModalOpen(true);
     document.body.style.overflow = 'hidden';
@@ -164,15 +167,17 @@ export default function ProjectDetail({ project }) {
 
   const nextImage = useCallback(() => {
     if (!project.gallery) return;
+    trackGalleryNav(project.title, 'next', selectedImage);
 
     setSelectedImage((current) => {
       if (current === null) return 0;
       return (current + 1) % project.gallery.length;
     });
-  }, [project.gallery]);
+  }, [project.gallery, project.title, selectedImage]);
 
   const prevImage = useCallback(() => {
     if (!project.gallery) return;
+    trackGalleryNav(project.title, 'prev', selectedImage);
 
     setSelectedImage((current) => {
       if (current === null) return 0;
@@ -181,7 +186,7 @@ export default function ProjectDetail({ project }) {
         ? project.gallery.length - 1
         : current - 1;
     });
-  }, [project.gallery]);
+  }, [project.gallery, project.title, selectedImage]);
 
   // Keyboard navigation
   useEffect(() => {

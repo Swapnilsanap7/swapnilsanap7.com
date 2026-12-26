@@ -1,6 +1,7 @@
 import { GoogleAnalytics, GoogleTagManager } from '@next/third-parties/google';
 import { Suspense } from 'react';
 import PageViewTracker from '../components/features/PageViewTracker';
+import AnalyticsClickTracker from '../components/features/AnalyticsClickTracker';
 import Footer from '../components/layout/Footer';
 import Navbar from '../components/layout/Navbar';
 import SmoothScrollWrapper from '../components/layout/SmoothScrollWrapper';
@@ -12,7 +13,8 @@ const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 const ANALYTICS_MODE = process.env.NEXT_PUBLIC_ANALYTICS_MODE === 'gtm' ? 'gtm' : 'direct';
 const ANALYTICS_ENABLED = process.env.NODE_ENV === 'production';
 const DIRECT_GA_ENABLED = ANALYTICS_ENABLED && ANALYTICS_MODE === 'direct' && Boolean(GA_ID);
-const GTM_ENABLED = ANALYTICS_ENABLED && Boolean(GTM_ID);
+// Single delivery path: direct GA (default). GTM loads only in 'gtm' mode.
+const GTM_ENABLED = ANALYTICS_ENABLED && ANALYTICS_MODE === 'gtm' && Boolean(GTM_ID);
 
 export const metadata = {
   title: {
@@ -134,6 +136,7 @@ export default function RootLayout({ children }) {
         {(GTM_ENABLED || DIRECT_GA_ENABLED) && (
           <Suspense fallback={null}>
             <PageViewTracker />
+            <AnalyticsClickTracker />
           </Suspense>
         )}
         <SmoothScrollWrapper>

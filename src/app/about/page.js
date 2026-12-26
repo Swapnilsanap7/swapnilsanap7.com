@@ -78,19 +78,19 @@ export default function AboutPage() {
 
               <div className="mt-6 flex flex-wrap justify-center md:justify-start gap-3">
                 <a
-                  href="mailto:hello@swapnilsanap7.com"
+                  href="mailto:hello@swapnilsanap7.com" data-track-event="email_click" data-track-location="about"
                   className="inline-flex items-center justify-center min-h-11 px-5 py-2.5 rounded-xl bg-linear-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white text-sm font-semibold shadow-lg shadow-blue-500/20 transition-all duration-200"
                 >
                   Email Me
                 </a>
                 <Link
-                  href="/resume"
+                  href="/resume" data-track-event="resume_view" data-track-location="about"
                   className="inline-flex items-center justify-center min-h-11 px-5 py-2.5 rounded-xl bg-(--dark)/5 dark:bg-white/10 hover:bg-(--dark)/10 dark:hover:bg-white/15 border border-(--dark)/15 dark:border-white/15 text-(--dark) dark:text-white text-sm font-semibold transition-colors"
                 >
                   View Resume
                 </Link>
                 <a
-                  href="https://www.linkedin.com/in/swapnilsanap7/"
+                  href="https://www.linkedin.com/in/swapnilsanap7/" data-track-event="linkedin_click" data-track-location="about"
                   rel="noopener noreferrer"
                   target="_blank"
                   className="inline-flex items-center justify-center min-h-11 px-4 py-2.5 rounded-xl border border-(--dark)/15 dark:border-white/15 hover:bg-(--dark)/5 dark:hover:bg-white/10 text-sm font-medium text-(--dark)/85 dark:text-white/85 transition-colors"
@@ -98,7 +98,7 @@ export default function AboutPage() {
                   LinkedIn
                 </a>
                 <a
-                  href="https://github.com/Swapnilsanap7"
+                  href="https://github.com/Swapnilsanap7" data-track-event="github_click" data-track-location="about"
                   rel="noopener noreferrer"
                   target="_blank"
                   className="inline-flex items-center justify-center min-h-11 px-4 py-2.5 rounded-xl border border-(--dark)/15 dark:border-white/15 hover:bg-(--dark)/5 dark:hover:bg-white/10 text-sm font-medium text-(--dark)/85 dark:text-white/85 transition-colors"
@@ -135,10 +135,10 @@ export default function AboutPage() {
             Selected Projects
           </h2>
           <div className="flex flex-wrap gap-4 text-sm font-medium">
-            <Link href="/projects" className="text-blue-600 dark:text-blue-400 hover:underline">
+            <Link href="/projects" data-track-event="navigation_click" data-track-location="about" data-track-destination="/projects" className="text-blue-600 dark:text-blue-400 hover:underline">
               Explore all projects →
             </Link>
-            <Link href="/resume" className="text-blue-600 dark:text-blue-400 hover:underline">
+            <Link href="/resume" data-track-event="navigation_click" data-track-location="about" data-track-destination="/resume" className="text-blue-600 dark:text-blue-400 hover:underline">
               Full resume →
             </Link>
           </div>
@@ -148,7 +148,7 @@ export default function AboutPage() {
           {PROJECTS_LIST.map((project) => (
             <li key={project.slug}>
               <Link
-                href={`/projects/${project.slug}`}
+                href={`/projects/${project.slug}`} data-track-event="project_card_click" data-track-location="about" data-track-project-name={project.title}
                 className="group flex flex-col justify-between h-full rounded-2xl bg-white/30 dark:bg-gray-800/40 backdrop-blur-md border border-(--dark)/10 dark:border-white/10 p-5 shadow-md transition-all duration-200 hover:border-blue-500/40 hover:shadow-lg"
               >
                 <div>
